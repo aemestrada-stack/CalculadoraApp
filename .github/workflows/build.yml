@@ -50,7 +50,7 @@ jobs:
       - name: Instalar Buildozer y Cython estable
         run: |
           pip install --upgrade pip setuptools wheel
-          pip install buildozer==1.5.0 cython==0.29.36
+          pip install buildozer==1.5.0 cython==0.29.33
 
       - name: Cache de Buildozer
         uses: actions/cache@v4
@@ -58,13 +58,11 @@ jobs:
           path: |
             .buildozer
             ~/.buildozer
-          key: ${{ runner.os }}-buildozer-v4-${{ hashFiles('buildozer.spec') }}
+          key: ${{ runner.os }}-buildozer-v5-${{ hashFiles('buildozer.spec') }}
           restore-keys: |
-            ${{ runner.os }}-buildozer-v4-
+            ${{ runner.os }}-buildozer-v5-
 
       - name: Compilar APK con Buildozer
-        env:
-          CFLAGS: "-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion -Wno-error=implicit-function-declaration"
         run: |
           unset ANDROID_NDK ANDROID_NDK_HOME ANDROID_NDK_ROOT ANDROID_HOME ANDROID_SDK_ROOT
           buildozer -v android debug > build.log 2>&1 || (grep -B 35 -A 3 "# Command failed:" build.log && exit 1)
