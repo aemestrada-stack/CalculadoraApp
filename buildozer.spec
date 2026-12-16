@@ -13,7 +13,7 @@ source.include_exts = py,png,jpg,kv,atlas,json
 version = 1.0.0
 
 # Dependencias fijadas para evitar conflictos entre KivyMD 1.2 y Pillow
-requirements = python3,kivy==2.3.0,kivymd==1.2.0,pillow==10.4.0
+requirements = python3,kivy==2.3.1,kivymd==1.2.0,pillow==10.4.0
 
 # Orientacion y pantalla
 orientation = portrait
